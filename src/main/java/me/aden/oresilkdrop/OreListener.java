@@ -2,52 +2,40 @@ package me.aden.oresilkdrop;
 
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-
-import java.util.Map;
 
 public class OreListener implements Listener {
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
     public void onBreak(BlockBreakEvent event) {
         Player player = event.getPlayer();
         ItemStack tool = player.getInventory().getItemInMainHand();
 
+        // Silk Touch оставляем ProtectionStones/ванильному Minecraft
         if (tool.containsEnchantment(Enchantment.SILK_TOUCH)) {
             return;
         }
 
-        Material block = event.getBlock().getType();
+        Material ore = event.getBlock().getType();
+        Material drop = getDrop(ore);
 
-        if (!isOre(block)) {
+        if (drop == null) {
             return;
         }
 
+        // Полностью убираем стандартный дроп руды и выдаём только ресурс
         event.setDropItems(false);
+        event.setExpToDrop(0);
 
-        Material drop = getDrop(block);
-
-        if (drop != null) {
-            event.getBlock().getWorld().dropItemNaturally(
-                    event.getBlock().getLocation(),
-                    new ItemStack(drop)
-            );
-        }
-    }
-
-    private boolean isOre(Material material) {
-        return material.name().endsWith("_ORE")
-                || material == Material.DEEPSLATE_DIAMOND_ORE
-                || material == Material.DEEPSLATE_EMERALD_ORE
-                || material == Material.DEEPSLATE_GOLD_ORE
-                || material == Material.DEEPSLATE_IRON_ORE
-                || material == Material.DEEPSLATE_COPPER_ORE
-                || material == Material.DEEPSLATE_REDSTONE_ORE
-                || material == Material.DEEPSLATE_LAPIS_ORE;
+        event.getBlock().getWorld().dropItemNaturally(
+                event.getBlock().getLocation(),
+                new ItemStack(drop)
+        );
     }
 
     private Material getDrop(Material ore) {

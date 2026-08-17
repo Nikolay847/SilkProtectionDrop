@@ -6,6 +6,5 @@ public class OreSilkDrop extends JavaPlugin {
     @Override
     public void onEnable() {
         getServer().getPluginManager().registerEvents(new OreListener(), this);
-        getLogger().info("OreSilkDrop enabled");
     }
 }
