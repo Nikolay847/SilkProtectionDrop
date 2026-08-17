@@ -1,0 +1,6 @@
+name: OreSilkDrop
+version: 1.0.0
+main: me.aden.oresilkdrop.OreSilkDrop
+api-version: '1.21'
+author: Aden
+description: Silk Touch keeps ore blocks, normal mining drops resources.
