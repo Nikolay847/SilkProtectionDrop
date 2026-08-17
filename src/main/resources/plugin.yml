@@ -1,0 +1,6 @@
+name: SilkProtectionDrop
+version: 1.0.0
+main: me.aden.silkprotectiondrop.SilkProtectionDrop
+api-version: '1.21'
+author: Aden
+description: Drops protection block with Silk Touch, diamond otherwise.
