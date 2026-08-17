@@ -1,6 +1,6 @@
-name: SilkProtectionDrop
+name: OreSilkDrop
 version: 1.0.0
-main: me.aden.silkprotectiondrop.SilkProtectionDrop
+main: me.aden.oresilkdrop.OreSilkDrop
 api-version: '1.21'
 author: Aden
-description: Drops protection block with Silk Touch, diamond otherwise.
+description: Silk Touch keeps ore blocks, normal mining drops resources.
